@@ -1,7 +1,9 @@
 /**
- * @dsh-showshell/ui — host half: nothing to contribute host-side. The browser
- * half (the `./client` entry, bundled to lib/client.js) is the Shell view
- * plugin; mount it as a `dsh.client` row (see docs/挂载指南.md):
+ * @dsh-showshell/ui — host half: pure browser plugin. The empty `apply` exists
+ * so the plugin row is a valid host Loader entry (the same pattern as
+ * `dsh-client-ui-trajectory`); all behavior ships through the `./client`
+ * bundle (lib/client.js), discovered via the package.json `dsh.client`
+ * declaration. Mount as a row:
  *
  * ```yaml
  * - insert:
@@ -9,4 +11,8 @@
  *       name: '@dsh-showshell/ui'
  * ```
  */
-export {};
+
+/** Host loader entry for the browser-only showshell view plugin. */
+function apply(): void {}
+
+export { apply };
