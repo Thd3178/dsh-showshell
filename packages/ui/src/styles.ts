@@ -69,8 +69,13 @@ const CSS = `
 /* ── entries: continuous stream ────────────────────────────────────────── */
 .dssh-entry {
 	position: relative;
-	padding: 7px 0 7px 10px;
+	padding: 8px 0 8px 10px;
 	border-left: 2px solid transparent;
+}
+/* one command's run is separated from the next by a green hairline */
+.dssh-entry + .dssh-entry {
+	border-top: 1px solid rgba(63, 185, 80, 0.35);
+	padding-top: 11px;
 }
 .dssh-entry[data-status="failed"] { border-left-color: #f85149; }
 .dssh-entry[data-status="running"] { border-left-color: #d29922; }
