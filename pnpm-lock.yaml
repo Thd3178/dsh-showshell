@@ -115,6 +115,9 @@ importers:
       '@deepseek-ai/dsh-client-ui-conversation':
         specifier: file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-conversation
         version: file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-conversation(50ca993337938371cb1fea1341c4f1b3)
+      '@deepseek-ai/dsh-client-ui-layout':
+        specifier: file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-layout
+        version: file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-layout(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-client-runtime@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-runtime(f8fea056c3b7fe1ea91ca16751d5f1f6))(@deepseek-ai/dsh-client-ui-slots@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)))(@deepseek-ai/dsh-client-ui-theme@0.1.0-rc.6(3929b6f367b0523bfc3d3639c997579a))(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))(react@file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react)
       '@deepseek-ai/dsh-client-ui-slots':
         specifier: file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots
         version: file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))
@@ -358,6 +361,16 @@ packages:
       '@deepseek-ai/dsh-invariants': ^0.1.0-rc.6
       react: ^18.2.0
 
+  '@deepseek-ai/dsh-client-ui-layout@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-layout':
+    resolution: {directory: ../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-layout, type: directory}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+      '@deepseek-ai/dsh-client-runtime': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-ui-slots': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-ui-theme': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-invariants': ^0.1.0-rc.6
+      react: ^18.2.0
+
   '@deepseek-ai/dsh-client-ui-primitives@0.1.0-rc.6':
     resolution: {integrity: sha512-vZ9/V5pXYbkumLEOHagEjzSWvVxX+CtXZ13+iNz3BnqDVsy0HYLgnrWwcLLPHqHLUmww9NlxXe9husoS7o/zyw==}
     peerDependencies:
@@ -388,6 +401,21 @@ packages:
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.1
       '@deepseek-ai/dsh-invariants': ^0.1.0-rc.6
+
+  '@deepseek-ai/dsh-client-ui-theme@0.1.0-rc.6':
+    resolution: {integrity: sha512-Wu+bvnuti/gLA+t5a2cWUMQJ5UCqxt6oEK+OJiJ68gN0ixs2skpaN0nFdFoY2exC5KByXrNlN1rRrD+FsZSBLA==}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+      '@deepseek-ai/dsh-api-remotes': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-connection': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-locale': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-runtime': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-ui-primitives': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-ui-settings': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-client-ui-slots': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-host-webserver': ^0.1.0-rc.6
+      '@deepseek-ai/dsh-invariants': ^0.1.0-rc.6
+      react: ^18.2.0
 
   '@deepseek-ai/dsh-code-runtime@0.1.0-rc.6':
     resolution: {integrity: sha512-aw8D4IOeMo11A3uxQeE4LFoW3bvaQnVkGFqqtS+lsINDARrOCJHXLUgecoKpys+Lc5erZZ4UQDnymJmL4OCcKA==}
@@ -1852,6 +1880,15 @@ snapshots:
       clsx: 2.1.1
       react: file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react
 
+  '@deepseek-ai/dsh-client-ui-layout@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-layout(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-client-runtime@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-runtime(f8fea056c3b7fe1ea91ca16751d5f1f6))(@deepseek-ai/dsh-client-ui-slots@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)))(@deepseek-ai/dsh-client-ui-theme@0.1.0-rc.6(3929b6f367b0523bfc3d3639c997579a))(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))(react@file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react)':
+    dependencies:
+      '@deepseek-ai/cordis': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)
+      '@deepseek-ai/dsh-client-runtime': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-runtime(f8fea056c3b7fe1ea91ca16751d5f1f6)
+      '@deepseek-ai/dsh-client-ui-slots': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))
+      '@deepseek-ai/dsh-client-ui-theme': 0.1.0-rc.6(3929b6f367b0523bfc3d3639c997579a)
+      '@deepseek-ai/dsh-invariants': 0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)
+      react: file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react
+
   '@deepseek-ai/dsh-client-ui-primitives@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))':
     dependencies:
       '@deepseek-ai/cordis': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)
@@ -1900,6 +1937,25 @@ snapshots:
     dependencies:
       '@deepseek-ai/cordis': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)
       '@deepseek-ai/dsh-invariants': 0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)
+
+  '@deepseek-ai/dsh-client-ui-theme@0.1.0-rc.6(3929b6f367b0523bfc3d3639c997579a)':
+    dependencies:
+      '@deepseek-ai/cordis': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis(@deepseek-ai/cordis-plugin-include@1.0.6)(@deepseek-ai/cordis-plugin-loader@1.0.2)
+      '@deepseek-ai/dsh-api-remotes': 0.1.0-rc.6(b495eb72ac272f40d7ad3aaee2f82664)
+      '@deepseek-ai/dsh-client-connection': 0.1.0-rc.6(2c35b26ee7379f3e023a28247b79c816)
+      '@deepseek-ai/dsh-client-locale': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-locale(df82e3643bdbf9257c787ec112a99664)
+      '@deepseek-ai/dsh-client-runtime': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-runtime(f8fea056c3b7fe1ea91ca16751d5f1f6)
+      '@deepseek-ai/dsh-client-ui-primitives': 0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))
+      '@deepseek-ai/dsh-client-ui-settings': 0.1.0-rc.6(4c1899c0b6b8be452f5a963112efdca4)
+      '@deepseek-ai/dsh-client-ui-slots': file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))
+      '@deepseek-ai/dsh-host-webserver': 0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))
+      '@deepseek-ai/dsh-invariants': 0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)
+      '@deepseek-ai/dsh-settings': 0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-brand@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)))(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))(@deepseek-ai/schemastery@3.18.1)
+      '@deepseek-ai/schemastery': 3.18.1
+      clsx: 2.1.1
+      react: file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react
+    transitivePeerDependencies:
+      - '@deepseek-ai/dsh-brand'
 
   '@deepseek-ai/dsh-code-runtime@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1)(@deepseek-ai/dsh-invariants@0.1.0-rc.6(@deepseek-ai/cordis@4.0.1))':
     dependencies:

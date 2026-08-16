@@ -1,16 +1,14 @@
 /**
- * The Shell conversation-view component: terminal-style transcript of
- * pwsh/bash executions. Reads the conversation snapshot (replay + live tool
- * calls, engine-driven) and merges the WS live overlay, then renders with
- * filters, collapse, copy, running indicators, and follow-bottom scrolling.
+ * The terminal transcript: toolbar (filters / load-older), the auto-following
+ * scroll area, and one entry per command — shared by the overlay panel.
+ * Owns the per-session live store + WS connection, so streaming happens only
+ * while the transcript is mounted (i.e. the panel is open).
  */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
-import type { ConversationSnapshot, UseProjection } from "@deepseek-ai/dsh-client-runtime/client";
-import type { SnapshotSelectorHook } from "@deepseek-ai/dsh-client-ui-slots";
-import { EMPTY_SHELL_SNAPSHOT } from "./definition.js";
 import type { ShellViewSnapshot } from "./definition.js";
 import { getLiveStore } from "./live.js";
+import type { LiveSessionState } from "./live.js";
 import {
 	COLLAPSE_LINE_THRESHOLD,
 	bindLive,
@@ -20,33 +18,34 @@ import {
 	filterEntries,
 } from "./model.js";
 import type { BoundEntry } from "./model.js";
-import { ensureStyles } from "./styles.js";
 import { connectShowshell } from "./ws.js";
 
 export type ShellT = (key: string, params?: Record<string, unknown>) => string;
-export interface ShellViewProps {
-	useSession: SnapshotSelectorHook<ConversationSnapshot>;
-	sessionId: string;
-	useProjection?: UseProjection;
-	/** Injected face (per-session): page older history into the window. */
+
+export interface TerminalTranscriptProps {
+	/** The session whose transcript this is; undefined hides the WS live channel. */
+	sessionId: string | undefined;
+	shell: ShellViewSnapshot;
+	t: ShellT;
+	/** History paging (per-session face). */
 	loadOlder?: () => Promise<boolean>;
-	/** Namespace-bound translator (loosely typed here; keys are validated in client.ts). */
-	t: (key: string, params?: Record<string, unknown>) => string;
+	loadingOlder?: boolean;
+	/** Session open state (loading vs ready). */
+	loading?: boolean;
 }
 
-export function ShellView({ useSession, sessionId, loadOlder, t }: ShellViewProps) {
-	ensureStyles();
+export function TerminalTranscript({ sessionId, shell, t, loadOlder, loadingOlder, loading }: TerminalTranscriptProps) {
+	const liveStore = useMemo(() => (sessionId === undefined ? undefined : getLiveStore(sessionId)), [sessionId]);
+	const live: LiveSessionState = useSyncExternalStore(
+		liveStore === undefined ? noopSubscribe : liveStore.subscribe.bind(liveStore),
+		liveStore === undefined ? emptyLive : liveStore.getSnapshot.bind(liveStore),
+	);
 
-	const shell = useSession((snapshot) => snapshot.views.get("shell")) ?? EMPTY_SHELL_SNAPSHOT;
-	const openState = useSession((snapshot) => snapshot.openState);
-	const loadingOlder = useSession((snapshot) => snapshot.loadingOlder);
-
-	const liveStore = useMemo(() => getLiveStore(sessionId), [sessionId]);
-	const subscribeLive = useMemo(() => liveStore.subscribe.bind(liveStore), [liveStore]);
-	const live = useSyncExternalStore(subscribeLive, liveStore.getSnapshot.bind(liveStore));
-
-	// The WS live channel lives only while this view is mounted.
-	useEffect(() => connectShowshell(sessionId, liveStore), [sessionId, liveStore]);
+	// The WS live channel lives only while this transcript is mounted.
+	useEffect(() => {
+		if (sessionId === undefined || liveStore === undefined) return;
+		return connectShowshell(sessionId, liveStore);
+	}, [sessionId, liveStore]);
 
 	const [typeFilter, setTypeFilter] = useState<"all" | "pwsh" | "bash">("all");
 	const [statusFilter, setStatusFilter] = useState<"all" | "success" | "failed">("all");
@@ -74,7 +73,8 @@ export function ShellView({ useSession, sessionId, loadOlder, t }: ShellViewProp
 		return () => window.clearInterval(timer);
 	}, [hasRunning]);
 
-	// Follow-bottom: stay pinned while the user is near the bottom.
+	// Follow-bottom: stay pinned while the user is near the bottom (default on,
+	// so opening the panel shows the latest output).
 	const scrollRef = useRef<HTMLDivElement | null>(null);
 	const followRef = useRef(true);
 	const onScroll = () => {
@@ -100,7 +100,7 @@ export function ShellView({ useSession, sessionId, loadOlder, t }: ShellViewProp
 	};
 
 	return (
-		<div className="dssh-root">
+		<>
 			<div className="dssh-toolbar">
 				<select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value as "all" | "pwsh" | "bash")} aria-label={t("filter.all")}>
 					<option value="all">{t("filter.all")}</option>
@@ -113,7 +113,7 @@ export function ShellView({ useSession, sessionId, loadOlder, t }: ShellViewProp
 					<option value="success">{t("status.success")}</option>
 				</select>
 				{loadOlder !== undefined && (
-					<button className="dssh-load-older" onClick={() => void loadOlder()} disabled={loadingOlder}>
+					<button className="dssh-load-older" onClick={() => void loadOlder()} disabled={loadingOlder === true}>
 						{t("action.loadOlder")}
 					</button>
 				)}
@@ -122,7 +122,7 @@ export function ShellView({ useSession, sessionId, loadOlder, t }: ShellViewProp
 				</span>
 			</div>
 			<div className="dssh-scroll" ref={scrollRef} onScroll={onScroll}>
-				{openState === "loading" && bound.length === 0 ? (
+				{loading === true && bound.length === 0 ? (
 					<div className="dssh-empty">{t("state.loading")}</div>
 				) : visible.length === 0 ? (
 					<div className="dssh-empty">{t("state.empty")}</div>
@@ -144,8 +144,16 @@ export function ShellView({ useSession, sessionId, loadOlder, t }: ShellViewProp
 					})
 				)}
 			</div>
-		</div>
+		</>
 	);
+}
+
+function noopSubscribe(): () => void {
+	return () => {};
+}
+
+function emptyLive(): LiveSessionState {
+	return { executions: [] };
 }
 
 function isCollapsed(explicit: boolean | undefined, entry: BoundEntry | undefined): boolean {
@@ -312,4 +320,3 @@ async function copyText(text: string): Promise<boolean> {
 		}
 	}
 }
-

@@ -124,6 +124,52 @@ const CSS = `
 	font-size: 13px;
 }
 .dssh-note { color: #8b95a5; font-style: italic; }
+
+/* ── header toggle button ─────────────────────────────────────────────── */
+.dssh-toggle {
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	color: var(--dsw-alias-label-secondary, #9aa4b2);
+	font-size: 12px;
+	padding: 4px 10px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.dssh-toggle:hover { background: var(--dsw-alias-interactive-bg-hover, #1b2230); color: var(--dsw-alias-label-primary, #e6e9ef); }
+.dssh-toggle-active {
+	border-color: var(--dsw-alias-border-l2, #2a3140);
+	background: var(--dsw-alias-interactive-bg-active, #1b2230);
+	color: var(--dsw-alias-label-primary, #e6e9ef);
+}
+
+/* ── right-side terminal panel (shell.overlay layer) ───────────────────── */
+.dssh-panel {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	bottom: 12px;
+	width: min(680px, calc(100vw - 56px));
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	border: 1px solid var(--dsw-alias-border-l2, #1c2330);
+	border-radius: 10px;
+	background: #0a0d12;
+	box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+	overflow: hidden;
+}
+.dssh-panel-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--dsw-alias-border-l1, #161d29);
+	background: #0d1117;
+}
+.dssh-panel-title { font-weight: 600; color: #e6e9ef; }
+.dssh-panel-session { color: #6b7686; font-size: 11px; font-family: var(--ds-font-family-code, Consolas, monospace); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dssh-panel-close { margin-left: auto; }
 `;
 
 let injected = false;

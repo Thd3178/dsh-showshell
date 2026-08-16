@@ -5,3 +5,4 @@ allowBuilds:
   esbuild: true
   koffi: true
   node-pty: true
+  '@deepseek-ai/dsh-subprocess-local@file:../../../1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-subprocess-local': true

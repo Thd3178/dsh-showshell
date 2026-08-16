@@ -1,20 +1,21 @@
 /**
- * The Shell view client plugin: registers the `shell` conversation view
- * target, the tool-call/tool-result event Definition, the "Shell" tab in the
- * conversation view ring, and the per-session live-channel plumbing.
+ * The terminal view client plugin: event Definition + per-session builder feed
+ * the transcript; a header "终端" button toggles the right-side overlay panel
+ * (shell.overlay); the panel follows the current session.
  */
 import type { Context } from "@deepseek-ai/cordis";
-import type { SessionId } from "@deepseek-ai/dsh-client-runtime/client";
 import "./types.js";
 import { shellToolDefinition, shellViewDefinition } from "./definition.js";
-import { ShellView } from "./ShellView.js";
+import { startSessionFollow } from "./panel.js";
+import { TerminalToggle } from "./TerminalToggle.js";
+import { TerminalOverlay } from "./TerminalOverlay.js";
 import { pruneLiveStores } from "./live.js";
 import { ensureStyles } from "./styles.js";
 
 const NS = "showshell";
 
 const zh = {
-	"view.shell": "Shell",
+	"view.terminal": "终端",
 	"filter.all": "全部",
 	"filter.pwsh": "PowerShell",
 	"filter.bash": "Bash",
@@ -26,7 +27,8 @@ const zh = {
 	"action.collapse": "折叠输出",
 	"action.expand": "展开输出",
 	"action.loadOlder": "加载更早",
-	"state.empty": "还没有 Shell 命令。Agent 执行 pwsh/bash 时会在这里显示。",
+	"action.close": "关闭",
+	"state.empty": "还没有终端命令。Agent 执行 pwsh/bash 时会在这里显示。",
 	"state.loading": "正在加载会话历史…",
 	"state.running": "运行中",
 	"state.exitCode": "exit code: {code}",
@@ -39,7 +41,7 @@ const zh = {
 };
 
 const en: Record<keyof typeof zh, string> = {
-	"view.shell": "Shell",
+	"view.terminal": "Terminal",
 	"filter.all": "All",
 	"filter.pwsh": "PowerShell",
 	"filter.bash": "Bash",
@@ -51,7 +53,8 @@ const en: Record<keyof typeof zh, string> = {
 	"action.collapse": "Collapse output",
 	"action.expand": "Expand output",
 	"action.loadOlder": "Load older",
-	"state.empty": "No shell commands yet. pwsh/bash executions will appear here.",
+	"action.close": "Close",
+	"state.empty": "No terminal commands yet. pwsh/bash executions will appear here.",
 	"state.loading": "Loading session history…",
 	"state.running": "running",
 	"state.exitCode": "exit code: {code}",
@@ -76,32 +79,35 @@ export function apply(ctx: Context): void {
 	// tool/call + tool/result → shell entries.
 	ctx.conversationEvents.register(shellToolDefinition);
 
-	// The "Shell" tab in the conversation view ring (after chat 0 / trajectory 10).
-	ctx.slots.inject("conversation.view", () =>
+	// "终端" toggle button in the conversation header action group.
+	ctx.slots.inject("conversation.session.header.actions", () =>
 		ctx.slots.register(
 			{
-				name: "conversation.view",
-				id: "shell",
-				order: 20,
+				name: "conversation.session.header.actions",
+				id: "terminal",
+				order: 30,
 				locale: NS,
-				label: () => t("view.shell"),
-				inject: (sessionId: SessionId) => {
-					const session = ctx.sessions.binding(sessionId)?.session;
-					if (session === undefined) throw new Error(`showshell-ui: session "${sessionId}" is unavailable`);
-					return {
-						loadOlder: async () => {
-							const before = session.getSnapshot().views.get("shell");
-							await session.loadOlder();
-							return session.getSnapshot().views.get("shell") !== before;
-						},
-					};
-				},
 			} as never,
-			ShellView as never,
+			TerminalToggle as never,
 		),
 	);
 
-	ensureStyles();
+	// The right-side terminal panel over the frame (root scope; always rendered,
+	// the component renders nothing while collapsed).
+	ctx.slots.inject("shell.overlay", () =>
+		ctx.slots.register(
+			{
+				name: "shell.overlay",
+				id: "terminal-overlay",
+				order: 0,
+				locale: NS,
+			} as never,
+			TerminalOverlay as never,
+		),
+	);
+
+	// Follow the current (latest) session so the panel shows its transcript.
+	ctx.effect(() => startSessionFollow(ctx), "showshell-ui: session follow");
 
 	// Bound per-session live stores: drop sessions that are no longer listed.
 	ctx.effect(() => {
@@ -111,4 +117,6 @@ export function apply(ctx: Context): void {
 		prune();
 		return ctx.sessions.list.subscribe(prune);
 	}, "showshell-ui: live store pruning");
+
+	ensureStyles();
 }

@@ -1,12 +1,14 @@
 /**
- * Declaration merging for the Shell view's registered names:
- * - the `shell` conversation view snapshot
+ * Declaration merging for the terminal plugin's registered names:
+ * - the `shell` conversation view snapshot (per-session entry ledger)
  * - the `showshell` locale namespace
  * The side-effect type imports load the Context augmentations (locale,
- * slots/`conversation.view`) from the corresponding client packages.
+ * slots/`conversation.view` + header actions, `shell.overlay`) from the
+ * corresponding client packages.
  */
 import type {} from "@deepseek-ai/dsh-client-locale/client";
 import type {} from "@deepseek-ai/dsh-client-ui-conversation/client";
+import type {} from "@deepseek-ai/dsh-client-ui-layout/client";
 import type { ShellViewSnapshot } from "./definition.js";
 
 declare module "@deepseek-ai/dsh-client-runtime/client" {
@@ -18,7 +20,7 @@ declare module "@deepseek-ai/dsh-client-runtime/client" {
 declare module "@deepseek-ai/dsh-client-ui-slots" {
 	interface LocaleNamespaceMap {
 		showshell:
-			| "view.shell"
+			| "view.terminal"
 			| "filter.all"
 			| "filter.pwsh"
 			| "filter.bash"
@@ -30,6 +32,7 @@ declare module "@deepseek-ai/dsh-client-ui-slots" {
 			| "action.collapse"
 			| "action.expand"
 			| "action.loadOlder"
+			| "action.close"
 			| "state.empty"
 			| "state.loading"
 			| "state.running"
