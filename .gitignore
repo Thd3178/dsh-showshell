@@ -4,3 +4,6 @@ dist/
 *.tsbuildinfo
 .DS_Store
 *.log
+
+# internal design docs are not published
+docs/
