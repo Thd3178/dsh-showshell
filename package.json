@@ -1,0 +1,20 @@
+{
+  "name": "dsh-showshell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Terminal-style Shell view plugin for DeepSeek Harness (dsh-showshell): client UI + host executor + WS live channel",
+  "type": "module",
+  "packageManager": "pnpm@11.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  }
+}
