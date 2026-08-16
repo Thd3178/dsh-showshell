@@ -1,0 +1,66 @@
+{
+  "name": "@dsh-showshell/ui",
+  "version": "0.1.0",
+  "description": "dsh-showshell client plugin: a 'Shell' conversation view tab with terminal-style rendering, history replay from session events, live streaming over /api/showshell/events, and collapse/filter/copy interactions",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"lib/test/*.test.js\""
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-client-locale": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-runtime": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.1.0-rc.6",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis",
+    "@deepseek-ai/dsh-client-locale": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-locale",
+    "@deepseek-ai/dsh-client-runtime": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-runtime",
+    "@deepseek-ai/dsh-client-ui-conversation": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-conversation",
+    "@deepseek-ai/dsh-client-ui-slots": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-client-ui-slots",
+    "@deepseek-ai/dsh-session": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-session",
+    "@dsh-showshell/protocol": "workspace:*",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.24.0",
+    "react": "file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react",
+    "react-dom": "file:C:/Users/tanghongdong/.dsh/profiles/node_modules/react-dom",
+    "typescript": "^5.6.0"
+  }
+}
+
+
+

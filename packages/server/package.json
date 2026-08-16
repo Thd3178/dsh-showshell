@@ -1,0 +1,45 @@
+{
+  "name": "@dsh-showshell/server",
+  "version": "0.1.0",
+  "description": "dsh-showshell live channel: WS /api/showshell/events (loopback, session-isolated) plus the ctx.showshell publish/subscribe bus for streaming shell output",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"lib/test/*.test.js\""
+  },
+  "dependencies": {
+    "@dsh-showshell/protocol": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-host-webserver": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-session": "^0.1.0-rc.6",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis",
+    "@deepseek-ai/dsh-host-webserver": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-host-webserver",
+    "@deepseek-ai/dsh-session": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-session",
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.6.0",
+    "ws": "file:C:/Users/tanghongdong/.dsh/profiles/node_modules/ws"
+  }
+}
+
+
+

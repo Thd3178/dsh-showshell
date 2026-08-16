@@ -1,0 +1,63 @@
+{
+  "name": "@dsh-showshell/executor",
+  "version": "0.1.0",
+  "description": "dsh-showshell host executor: drop-in replacement for the official pwsh/bash sandbox executors that streams output to ctx.showshell while returning byte-identical ShellRunResults",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./pwsh": {
+      "types": "./lib/pwsh.d.ts",
+      "default": "./lib/pwsh.js"
+    },
+    "./bash": {
+      "types": "./lib/bash.d.ts",
+      "default": "./lib/bash.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"lib/test/*.test.js\""
+  },
+  "dependencies": {
+    "@dsh-showshell/protocol": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-bash-local": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-bash-sandbox": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-pwsh-local": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-pwsh-sandbox": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-sandbox": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-shell": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-subprocess": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-timeout": "^0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/cordis",
+    "@deepseek-ai/dsh-bash-local": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-bash-local",
+    "@deepseek-ai/dsh-bash-sandbox": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-bash-sandbox",
+    "@deepseek-ai/dsh-pwsh-local": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-pwsh-local",
+    "@deepseek-ai/dsh-pwsh-sandbox": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-pwsh-sandbox",
+    "@deepseek-ai/dsh-sandbox": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-sandbox",
+    "@deepseek-ai/dsh-sandbox-policy": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-sandbox-policy",
+    "@deepseek-ai/dsh-shell": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-shell",
+    "@deepseek-ai/dsh-subprocess": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-subprocess",
+    "@deepseek-ai/dsh-timeout": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-timeout",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  }
+}
+
+
+
