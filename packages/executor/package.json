@@ -51,8 +51,10 @@
     "@deepseek-ai/dsh-pwsh-sandbox": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-pwsh-sandbox",
     "@deepseek-ai/dsh-sandbox": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-sandbox",
     "@deepseek-ai/dsh-sandbox-policy": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-sandbox-policy",
+    "@deepseek-ai/dsh-sandbox-local": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-sandbox-local",
     "@deepseek-ai/dsh-shell": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-shell",
     "@deepseek-ai/dsh-subprocess": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-subprocess",
+    "@deepseek-ai/dsh-subprocess-local": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-subprocess-local",
     "@deepseek-ai/dsh-timeout": "file:D:/Programming/1.IDE_Tools/NodeJS/npm_cache/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh-timeout",
     "@types/node": "^24.0.0",
     "typescript": "^5.6.0"
