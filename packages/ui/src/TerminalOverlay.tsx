@@ -29,6 +29,11 @@ export function TerminalOverlay({ t }: TerminalOverlayProps) {
 	return (
 		<div className="dssh-panel" role="complementary" aria-label={t("view.terminal")}>
 			<div className="dssh-panel-header">
+				<span className="dssh-panel-dots">
+					<span className="dssh-panel-dot dssh-panel-dot-r" />
+					<span className="dssh-panel-dot dssh-panel-dot-y" />
+					<span className="dssh-panel-dot dssh-panel-dot-g" />
+				</span>
 				<span className="dssh-panel-title">{t("view.terminal")}</span>
 				{followed !== undefined && <span className="dssh-panel-session">{followed.id}</span>}
 				<button type="button" className="dssh-btn dssh-panel-close" onClick={() => terminalPanel.close()} title={t("action.close")}>

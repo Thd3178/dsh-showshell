@@ -195,12 +195,14 @@ function Entry({ entry, collapsed, copied, now, t, onToggle, onCopy }: EntryProp
 				<span className={`dssh-prompt ${promptClass}`}>{promptText}</span>
 				<span className="dssh-command">{entry.command}</span>
 				<span className="dssh-time">{formatTime(entry.startedAt)}</span>
-				<button className="dssh-btn" onClick={onCopy} title={t("action.copy")}>
-					{copied ? t("action.copied") : "\u2398"}
-				</button>
-				<button className="dssh-btn" onClick={onToggle} title={collapsed ? t("action.expand") : t("action.collapse")}>
-					{collapsed ? "\u25b8" : "\u25be"}
-				</button>
+				<span className="dssh-entry-actions">
+					<button className="dssh-btn" onClick={onCopy} title={t("action.copy")}>
+						{copied ? t("action.copied") : "\u2398"}
+					</button>
+					<button className="dssh-btn dssh-collapse-btn" onClick={onToggle} title={collapsed ? t("action.expand") : t("action.collapse")}>
+						{collapsed ? "\u25b8" : "\u25be"}
+					</button>
+				</span>
 			</div>
 			{!collapsed && bodyLines.length > 0 && <div className="dssh-body">{bodyLines}</div>}
 			<div className="dssh-meta">
