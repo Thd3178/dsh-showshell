@@ -49,6 +49,20 @@ export class ShowshellService extends Service {
 				}),
 			"showshell-server: upgrade route",
 		);
+		// A plain (non-upgrade) GET on the channel answers 426 like the official
+		// downlinks, instead of falling through to the /api proxy bridge.
+		ctx.effect(
+			() =>
+				ctx.webServer.register({
+					kind: "exact",
+					path: this.path,
+					handler: (_req, res) => {
+						res.writeHead(426, { connection: "Upgrade", upgrade: "websocket" });
+						res.end();
+					},
+				}),
+			"showshell-server: upgrade-required route",
+		);
 		ctx.effect(
 			() => () => {
 				for (const socket of this.wss.clients) socket.terminate();
